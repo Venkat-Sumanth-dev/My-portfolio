@@ -1,0 +1,168 @@
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:Poppins,sans-serif;
+}
+body{
+  background:#000;
+  color:#fff;
+}
+
+/* NAVBAR */
+.navbar{
+  position:fixed;
+  top:0;
+  width:100%;
+  padding:15px 40px;
+  background:rgba(0,0,0,0.8);
+  backdrop-filter:blur(10px);
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  z-index:100;
+}
+.home-btn{
+  width:26px;
+  cursor:pointer;
+}
+.back-btn{
+  background:none;
+  border:1px solid #ff3b3b;
+  color:#ff3b3b;
+  margin-left:15px;
+  padding:6px 12px;
+  cursor:pointer;
+}
+
+/* HERO */
+.hero{
+  padding:160px 20px 100px;
+  text-align:center;
+}
+.hero h1{
+  font-size:3.2rem;
+  color:#ff3b3b;
+}
+
+/* SECTIONS */
+.section{
+  padding:90px 8%;
+}
+.section h2{
+  font-size:2.3rem;
+  margin-bottom:40px;
+  color:#ff3b3b;
+}
+
+/* AUTHOR */
+.author-card{
+  display:flex;
+  gap:30px;
+  background:#111;
+  padding:30px;
+  border-radius:20px;
+}
+.author-card img{
+  width:180px;
+  border-radius:12px;
+}
+.muted{color:#aaa}
+
+/* BOOK GRID */
+.book-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+  gap:30px;
+}
+.book-card{
+  cursor:pointer;
+  transition:.4s;
+}
+.book-card img{
+  width:100%;
+  border-radius:14px;
+}
+.book-card:hover{
+  transform:scale(1.08);
+}
+.book-card span{
+  display:block;
+  margin-top:10px;
+  color:#ff3b3b;
+}
+
+/* NETFLIX STYLE ROWS */
+.reading-grid,.learning-grid{
+  display:flex;
+  gap:25px;
+  overflow-x:auto;
+  padding-bottom:10px;
+}
+.read-card,.learn-card{
+  min-width:260px;
+  background:#111;
+  padding:15px;
+  border-radius:15px;
+  transition:.4s;
+}
+.read-card:hover,.learn-card:hover{
+  transform:scale(1.1);
+}
+.read-card img,.learn-card img{
+  width:100%;
+  border-radius:12px;
+}
+
+/* MODAL */
+.modal{
+  display:none;
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,0.85);
+  justify-content:center;
+  align-items:center;
+  z-index:200;
+}
+.modal-content{
+  background:#111;
+  padding:30px;
+  border-radius:20px;
+  width:90%;
+  max-width:450px;
+  text-align:center;
+}
+.modal-content img{
+  width:100%;
+  border-radius:14px;
+}
+.modal-content a{
+  display:inline-block;
+  margin-top:15px;
+  color:#fff;
+  background:#ff3b3b;
+  padding:10px 20px;
+  text-decoration:none;
+}
+.close{
+  float:right;
+  cursor:pointer;
+  font-size:24px;
+}
+
+/* REVEAL */
+.reveal{
+  opacity:0;
+  transform:translateY(80px);
+  transition:1s;
+}
+.reveal.active{
+  opacity:1;
+  transform:translateY(0);
+}
+
+footer{
+  text-align:center;
+  padding:40px;
+  color:#777;
+}

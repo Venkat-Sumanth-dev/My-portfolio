@@ -1,0 +1,124 @@
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#000;color:#fff;font-family:Poppins}
+
+/* HERO */
+.hero{
+  height:100vh;
+  background:url("Assets/hero-wallpaper.jpg") center/cover no-repeat;
+}
+.hero-overlay{
+  height:100%;
+  background:rgba(0,0,0,.5);
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+}
+.hero h1{
+  font-family:'Bebas Neue';
+  font-size:6rem;
+}
+.hero p{color:#ccc}
+
+/* SECTION */
+.section{
+  padding:90px 8%;
+}
+.section h2{
+  color:#e50914;
+  font-size:3rem;
+  margin-bottom:30px;
+}
+
+/* TOPIC BUTTONS */
+.topic-buttons{
+  display:flex;
+  gap:20px;
+  flex-wrap:wrap;
+}
+.topic-btn{
+  padding:18px 34px;
+  border-radius:40px;
+  font-size:1.1rem;
+  cursor:pointer;
+  border:none;
+  color:#fff;
+  background:linear-gradient(135deg,#ff416c,#ff4b2b);
+  transition:.3s;
+}
+.topic-btn:hover{
+  transform:scale(1.08);
+}
+
+/* GALLERY BOX */
+.gallery-box{
+  margin-top:40px;
+  display:none;
+  background:#0e0e0e;
+  padding:30px;
+  border-radius:25px;
+}
+.gallery-box.active{
+  display:block;
+}
+
+/* IMAGE GRID (PERFECT SIZE) */
+.wall-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+  gap:25px;
+}
+.wall-grid img{
+  width:100%;
+  aspect-ratio:9/16;
+  object-fit:cover;
+  border-radius:18px;
+  cursor:pointer;
+  transition:.4s;
+}
+.wall-grid img:hover{
+  transform:scale(1.08);
+  box-shadow:0 0 25px rgba(229,9,20,.6);
+}
+
+/* MODAL */
+.modal{
+  display:none;
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,.9);
+  z-index:300;
+  justify-content:center;
+  align-items:center;
+}
+.modal-content{
+  background:#111;
+  width:90%;
+  max-width:420px;
+  max-height:90vh;
+  overflow-y:auto;
+  padding:25px;
+  border-radius:20px;
+}
+.modal-content img{width:100%;border-radius:14px}
+.modal textarea{
+  width:100%;
+  margin-top:12px;
+  padding:10px;
+  background:#000;
+  color:#fff;
+  border:1px solid #333;
+}
+.modal button{
+  width:100%;
+  margin-top:12px;
+  padding:14px;
+  background:#e50914;
+  border:none;
+  color:#fff;
+  opacity:.4;
+}
+.modal button.enabled{opacity:1}
+.close{float:right;font-size:22px;cursor:pointer}
+
+footer{text-align:center;padding:40px;color:#777}

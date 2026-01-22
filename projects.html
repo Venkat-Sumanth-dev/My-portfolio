@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Projects — Venkat Sumanth</title>
+
+  <meta name="description" content="Projects by Venkat Sumanth" />
+  <link rel="stylesheet" href="projects.css" />
+</head>
+
+<body>
+  <div class="wrap">
+
+    <header class="top">
+      <div>
+        <h1>Projects</h1>
+        <p class="lead">
+          Practical projects, experiments and interactive demos built while learning.
+          Click any project to view <b>Output</b> or explore the <b>Code</b>.
+        </p>
+      </div>
+
+      <select id="filter">
+        <option value="all">All</option>
+        <option value="frontend">Frontend</option>
+        <option value="game">Game</option>
+        <option value="tool">Tool</option>
+      </select>
+    </header>
+
+    <main class="grid" id="grid"></main>
+  </div>
+
+  <!-- MODAL -->
+  <div class="overlay" id="overlay">
+    <div class="modal">
+      <header class="modal-head">
+        <div>
+          <h2 id="modalTitle"></h2>
+          <p id="modalMeta" class="muted"></p>
+        </div>
+
+        <div class="tabs">
+          <button class="tab active" data-tab="output">Output</button>
+          <button class="tab" data-tab="code">Code</button>
+          <button class="close" id="closeBtn">✕</button>
+        </div>
+      </header>
+
+      <div class="modal-body">
+        <iframe id="preview"></iframe>
+
+        <div class="code-panel" id="codePanel">
+          <button id="copyBtn">Copy Code</button>
+          <pre id="code"></pre>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="projects.js"></script>
+</body>
+</html>
+
+

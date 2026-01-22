@@ -1,0 +1,106 @@
+*{margin:0;padding:0;box-sizing:border-box;font-family:Poppins,sans-serif}
+body{background:#0b0b0b;color:#fff}
+
+/* NAV */
+.navbar{
+  position:fixed;
+  top:0;
+  width:100%;
+  background:rgba(0,0,0,0.8);
+  backdrop-filter:blur(10px);
+  display:flex;
+  justify-content:space-between;
+  padding:15px 40px;
+  z-index:100;
+}
+.nav-left img{width:26px;cursor:pointer}
+.nav-left button{
+  margin-left:15px;
+  background:none;
+  border:1px solid #00aaff;
+  color:#00aaff;
+  padding:6px 12px;
+  cursor:pointer;
+}
+
+/* HERO */
+.hero{
+  height:100vh;
+  background:url("Assets/Gamesbg.png") center/cover no-repeat;
+  display:flex;
+  align-items:center;
+  background-size: min(100%, 1800px);
+  justify-content:center;
+}
+.overlay{
+  background:rgba(0,0,0,0.6);
+  padding:60px;
+  text-align:center;
+}
+.hero h1{
+  font-family:Lucida Console,Orbitron;
+  font-size:5rem;
+  letter-spacing:4px;
+}
+.hero p{color:#ccc;margin-top:10px}
+
+/* SECTION */
+.section{
+  padding:90px 8%;
+}
+.section h2{
+  font-size:2.3rem;
+  margin-bottom:40px;
+  color:#00aaff;
+}
+
+/* GAME GRID */
+.game-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  gap:30px;
+}
+.game-card{
+  background:#111;
+  padding:20px;
+  border-radius:18px;
+  transition:.4s;
+}
+.game-card img{
+  width:100%;
+  border-radius:14px;
+}
+.game-card:hover{
+  transform:translateY(-10px) scale(1.05);
+  box-shadow:0 0 30px rgba(0,170,255,0.4);
+}
+
+/* PROFILE */
+.profile-card{
+  display:flex;
+  gap:30px;
+  background:#111;
+  padding:30px;
+  border-radius:20px;
+}
+.profile-card img{
+  width:160px;
+  border-radius:14px;
+}
+
+/* REVEAL */
+.reveal{
+  opacity:0;
+  transform:translateY(80px);
+  transition:1s;
+}
+.reveal.active{
+  opacity:1;
+  transform:none;
+}
+
+footer{
+  text-align:center;
+  padding:40px;
+  color:#777;
+}

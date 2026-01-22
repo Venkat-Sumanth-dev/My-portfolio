@@ -1,0 +1,88 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Segoe UI", sans-serif;
+}
+
+body {
+  background-color: #000;
+  color: #fff;
+}
+
+/* Top Bar */
+.top-bar {
+  padding: 20px;
+}
+
+.back-btn {
+  color: #ff2b2b;
+  text-decoration: none;
+  font-size: 1rem;
+}
+
+.back-btn:hover {
+  text-decoration: underline;
+}
+
+/* Hero */
+.hero {
+  text-align: center;
+  padding: 60px 20px;
+}
+
+.hero h1 {
+  font-size: 3rem;
+  color: #ff2b2b;
+}
+
+.hero p {
+  margin-top: 10px;
+  color: #aaa;
+}
+
+/* Content */
+.content {
+  max-width: 1200px;
+  margin: auto;
+  padding: 40px 20px 80px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+}
+
+/* Image */
+.image-box img {
+  width: 100%;
+  border-radius: 20px;
+  box-shadow: 0 20px 40px rgba(255, 43, 43, 0.25);
+}
+
+/* Text */
+.text-box h2 {
+  margin-top: 20px;
+  color: #ff2b2b;
+}
+
+.text-box p {
+  margin-top: 10px;
+  color: #ccc;
+  line-height: 1.7;
+}
+
+.text-box ul {
+  margin-top: 10px;
+  padding-left: 20px;
+}
+
+.text-box li {
+  margin-bottom: 8px;
+  color: #ccc;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .content {
+    grid-template-columns: 1fr;
+  }
+}

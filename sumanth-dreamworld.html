@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Sumanth's Dream World — Anime & Nature Cinematic Gallery</title>
+<meta name="description" content="Sumanth's Dream World — cinematic anime & nature wallpapers with rich transitions and audio visualizer." />
+<link rel="stylesheet" href="sdw-styles.css">
+<!-- GSAP for advanced animations -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js" defer></script>
+<!-- tsParticles for particles (petals/stars) -->
+<script src="https://cdn.jsdelivr.net/npm/tsparticles@2.10.1/tsparticles.bundle.min.js" defer></script>
+</head>
+<body>
+  <div id="app" class="app-root">
+    <!-- animated background (particles) -->
+    <div id="tsparticles" class="particles-bg" aria-hidden="true"></div>
+
+    <header class="sdw-header">
+      <div class="brand">
+        <div class="badge">SDW 🌎</div>
+        <div class="titles">
+          <h1>Sumanth's Dream World</h1>
+          <p class="sub">anime × nature — cinematic wallpapers & dreamy slideshows</p>
+        </div>
+      </div>
+
+      <nav class="controls">
+        <button id="btn-random" class="btn primary">Random Dream</button>
+        <button id="btn-open-gallery" class="btn">Gallery</button>
+        <button id="btn-play-music" class="btn">▶ Play Music</button>
+        <div class="theme">Palette: <span class="accent">royal red / black</span></div>
+      </nav>
+    </header>
+
+    <main class="main">
+      <section class="hero">
+        <div class="hero-left">
+          <h2 class="hero-title">Cinematic <span class="accent">Anime</span> & <span class="accent">Nature</span> Wallpapers</h2>
+          <p class="lead">A dreamy experience — layered parallax, particle petals, Ken Burns zooms, audio-reactive visuals and creative transitions. Click a play-card to start.</p>
+          <div class="cta">
+            <button id="btn-explore" class="btn btn-ghost">Explore Playcards</button>
+            <button id="btn-about" class="btn">About This Dream</button>
+          </div>
+        </div>
+        <div class="hero-right" id="heroPreview">
+          <!-- floating cards preview area (inserted by JS) -->
+        </div>
+      </section>
+
+      <section class="gallery" id="gallery">
+        <h3 class="section-title">Playcards — pick a theme</h3>
+        <div class="cards" id="cardsContainer" aria-label="Playcards"></div>
+      </section>
+    </main>
+
+    <footer class="sdw-footer">
+      <div>Built for Sumanth — replace placeholder images in <code>sdw-app.js</code> with your own for best quality.</div>
+    </footer>
+
+    <!-- Fullscreen slideshow overlay -->
+    <div id="overlay" class="overlay" aria-hidden="true">
+      <div class="overlay-stage" id="overlayStage">
+        <!-- JS will create .slide elements here -->
+      </div>
+
+      <div class="overlay-ui">
+        <div class="overlay-left">
+          <button id="prevBtn" class="round-btn">⟵</button>
+        </div>
+        <div class="overlay-center">
+          <div id="slideMeta" class="slide-meta">Topic</div>
+          <div id="slideCounter" class="slide-counter">0 / 0</div>
+        </div>
+        <div class="overlay-right">
+          <button id="nextBtn" class="round-btn">⟶</button>
+          <button id="downloadBtn" class="round-btn accent">⬇</button>
+        </div>
+      </div>
+
+      <button id="closeOverlay" class="close-overlay" aria-label="Close slideshow">✕</button>
+    </div>
+
+    <!-- Email modal (download gating) -->
+    <div id="emailModal" class="modal-backdrop" aria-hidden="true">
+      <div class="modal-card">
+        <h3>Enter email to download</h3>
+        <p class="muted">Enter once per session — downloads will proceed immediately.</p>
+        <input id="emailInput" type="email" placeholder="you@email.com" />
+        <div class="modal-actions">
+          <button id="emailCancel" class="btn">Cancel</button>
+          <button id="emailConfirm" class="btn primary">Confirm & Download</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- tiny quality picker (floating) -->
+    <div id="qualityPicker" class="quality-picker hidden">
+      <button data-q="low" class="btn">Low</button>
+      <button data-q="medium" class="btn">Medium</button>
+      <button data-q="high" class="btn primary">High</button>
+    </div>
+  </div>
+
+<script src="sdw-app.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,516 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Bodapati Venkat Sumanth — Resume</title>
+
+  <!--
+    SOURCE: resume content extracted from uploaded PDF.
+    File citation: :contentReference[oaicite:1]{index=1}
+  -->
+
+  <style>
+    /* ===== Inline modern/responsive resume CSS (black + red palette) ===== */
+    :root{
+      --bg:#0b0b0b;
+      --panel:#0f0f10;
+      --muted:#b8b8b8;
+      --accent:#FF2D2D;
+      --accent-2:#c11c1c;
+      --glass: rgba(255,45,45,0.06);
+      --radius:12px;
+      --max-width:1000px;
+      --ff: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family:var(--ff);
+      background:linear-gradient(180deg,var(--bg),#060606 60%);
+      color:#eaeaea;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.45;
+      padding:28px;
+    }
+
+    .wrap{max-width:var(--max-width);margin:0 auto;background:linear-gradient(180deg,#0b0b0b,#070707);border-radius:14px;padding:28px;border:1px solid rgba(255,255,255,0.03)}
+    header.resume-header{display:flex;gap:20px;align-items:center;justify-content:space-between;margin-bottom:18px}
+    .left{display:flex;gap:18px;align-items:center}
+    .avatar{
+      width:110px;height:110px;border-radius:16px;background:linear-gradient(180deg,var(--accent),var(--accent-2));display:flex;align-items:center;justify-content:center;font-weight:900;font-size:28px;color:#111;flex:0 0 110px;
+      box-shadow:0 8px 30px rgba(255,45,45,0.08), inset 0 -6px 18px rgba(0,0,0,0.25);
+    }
+    .name-block h1{margin:0;font-size:26px;letter-spacing:0.2px}
+    .name-block p.title{margin:6px 0 0;color:var(--muted);font-weight:600}
+    .contact{margin-top:8px;color:var(--muted);font-size:14px}
+    .contact a{color:#fff;text-decoration:none;border-bottom:1px dashed rgba(255,255,255,0.04)}
+
+    .actions{display:flex;gap:10px}
+    .btn{
+      display:inline-flex;gap:10px;align-items:center;padding:10px 14px;border-radius:10px;font-weight:700;border:0;cursor:pointer;text-decoration:none;
+    }
+    .btn.primary{background:var(--accent);color:#111;box-shadow:0 6px 18px rgba(255,45,45,0.08)}
+    .btn.ghost{background:transparent;color:#fff;border:1px solid rgba(255,255,255,0.04)}
+
+    main.layout{display:grid;grid-template-columns:1fr 340px;gap:22px}
+    /* Left column content */
+    .card{background:var(--panel);padding:16px;border-radius:12px;border:1px solid rgba(255,255,255,0.03)}
+    .section-title{display:flex;justify-content:space-between;align-items:center;margin:0 0 12px;font-weight:700;color:#fff}
+    .muted{color:var(--muted);font-size:14px}
+
+    /* Skills */
+    .skills{display:flex;flex-direction:column;gap:10px}
+    .skill-row{display:flex;justify-content:space-between;align-items:center;gap:12px}
+    .skill-name{font-weight:700}
+    .bar{height:10px;background:rgba(255,255,255,0.04);border-radius:999px;flex:1;margin-left:10px;position:relative;overflow:hidden}
+    .bar > i{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(90deg,var(--accent),var(--accent-2));width:50%;border-radius:999px;transition:width .6s cubic-bezier(.2,.9,.3,1)}
+    .skill-meta{font-size:13px;color:var(--muted);min-width:42px;text-align:right}
+
+    /* Experience */
+    .timeline{display:flex;flex-direction:column;gap:12px}
+    .job{padding:12px;border-radius:10px;background:linear-gradient(180deg,#0d0d0d,#0b0b0b);border:1px solid rgba(255,255,255,0.02)}
+    .job h4{margin:0 0 6px}
+    .job .period{color:var(--muted);font-size:13px;margin-bottom:8px}
+    .job ul{margin:6px 0 0;padding-left:18px;color:var(--muted)}
+
+    /* Projects */
+    .projects-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+    .proj{padding:12px;border-radius:10px;background:linear-gradient(180deg,#0d0d0d,#0b0b0b);border:1px solid rgba(255,255,255,0.02)}
+    .proj .type{font-size:12px;color:var(--accent);font-weight:800;margin-bottom:6px}
+    .proj p{color:var(--muted);font-size:14px;margin:0 0 8px}
+    .proj .more{display:inline-block;background:transparent;border:1px solid rgba(255,255,255,0.04);padding:6px 8px;border-radius:8px;color:#fff;text-decoration:none;font-weight:700;cursor:pointer}
+
+    /* Sidebar */
+    aside.right .card{position:sticky;top:28px}
+    .info-list{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:8px}
+    .info-list li{display:flex;justify-content:space-between;gap:12px;color:var(--muted);padding:8px;border-radius:8px;background:rgba(255,255,255,0.01)}
+    .cert-list{display:flex;flex-direction:column;gap:8px}
+    .cert-item{display:flex;justify-content:space-between;align-items:center;padding:8px;border-radius:8px;background:rgba(255,255,255,0.01);cursor:pointer;border:1px solid rgba(255,255,255,0.02)}
+    .cert-item:hover{box-shadow:0 10px 30px rgba(255,45,45,0.04)}
+
+    .tag{display:inline-block;padding:6px 8px;background:rgba(255,255,255,0.03);border-radius:8px;font-size:13px;color:var(--muted);margin-right:6px}
+
+    /* Modal (project detail + certificate viewer) */
+    .overlay{position:fixed;inset:0;background:rgba(0,0,0,0.7);display:none;align-items:center;justify-content:center;padding:28px;z-index:1200}
+    .panel{background:linear-gradient(180deg,#0b0b0b,#070707);width:100%;max-width:920px;border-radius:12px;padding:20px;border:1px solid rgba(255,255,255,0.04);box-shadow:0 30px 80px rgba(0,0,0,0.7)}
+    .panel header{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+    .panel .content{display:grid;grid-template-columns:1fr 320px;gap:18px}
+    .panel .meta{color:var(--muted);font-size:14px}
+    .close-btn{background:transparent;border:0;color:var(--muted);font-weight:800;font-size:18px;cursor:pointer}
+
+    /* Certificate embed placeholder */
+    .cert-preview{background:linear-gradient(180deg,#090909,#050505);border-radius:8px;padding:12px;border:1px dashed rgba(255,255,255,0.03)}
+    .cert-preview iframe{width:100%;height:420px;border-radius:8px;border:0;background:#fff}
+
+    /* Print adjustments */
+    @media print{
+      body{background:#fff;color:#111}
+      .wrap{box-shadow:none;border:0;background:transparent;padding:0}
+      aside.right, .actions, .cert-item, .more, .overlay{display:none !important}
+      .panel{display:none !important}
+    }
+
+    /* Responsive */
+    @media (max-width:980px){
+      main.layout{grid-template-columns:1fr}
+      aside.right .card{position:static}
+      .panel .content{grid-template-columns:1fr}
+    }
+
+    /* small nice touches */
+    .muted.small{font-size:13px;color:var(--muted)}
+    .divider{height:1px;background:rgba(255,255,255,0.03);margin:12px 0;border-radius:4px}
+  </style>
+</head>
+<body>
+  <div class="wrap" role="main" aria-labelledby="resumeTitle">
+    <header class="resume-header">
+      <div class="left">
+        <div class="avatar" aria-hidden>VS</div>
+        <div class="name-block">
+          <h1 id="resumeTitle">BODAPATI VENKAT SUMANTH</h1>
+          <p class="title">Front-End Developer (transitioning) • Product Support Engineer</p>
+          <div class="contact">
+            <span>Mobile: <strong>+91-6303983880</strong></span> •
+            <span>Email: <a href="mailto:venkatsumanth9848@gmail.com">venkatsumanth9848@gmail.com</a></span> •
+            <span>Location: Bengaluru, Karnataka</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button class="btn primary" onclick="window.print()" title="Print / Save as PDF">Print / Save PDF</button>
+        <a class="btn ghost" id="downloadJSON" href="#" title="Download JSON of resume">Export JSON</a>
+      </div>
+    </header>
+
+    <main class="layout">
+      <!-- LEFT: main resume content -->
+      <div>
+        <!-- Professional Summary -->
+        <section class="card" aria-labelledby="summaryTitle">
+          <div class="section-title"><h3 id="summaryTitle">Professional Summary</h3><span class="muted small">1 Year,5 months experience (Product Support)</span></div>
+          <p class="muted">Highly motivated Product Support Engineer at MCUBE Cloud Telephony Services with experience on web-based SaaS products. Passionate about front-end development with a strong command of HTML, CSS, and JavaScript. Contributed to UI implementation, debugging, and UX improvements; actively seeking a Front-End Developer role.</p>
+        </section>
+
+        <!-- Skills -->
+        <section class="card" aria-labelledby="skillsTitle" style="margin-top:12px">
+          <div class="section-title"><h3 id="skillsTitle">Technical Skills</h3><div class="muted small">Web & Tools</div></div>
+          <div class="skills" id="skills">
+            <!-- skill rows injected via JS to animate bars -->
+            <div class="skill-row"><div class="skill-name">HTML5</div><div class="bar" data-val="92"><i></i></div><div class="skill-meta">92%</div></div>
+            <div class="skill-row"><div class="skill-name">CSS3</div><div class="bar" data-val="86"><i></i></div><div class="skill-meta">86%</div></div>
+            <div class="skill-row"><div class="skill-name">JavaScript</div><div class="bar" data-val="78"><i></i></div><div class="skill-meta">78%</div></div>
+            <div class="skill-row"><div class="skill-name">Responsive Design</div><div class="bar" data-val="80"><i></i></div><div class="skill-meta">80%</div></div>
+            <div class="skill-row"><div class="skill-name">Tools: Git, VSCode</div><div class="bar" data-val="72"><i></i></div><div class="skill-meta">72%</div></div>
+            <div class="skill-row"><div class="skill-name">Python</div><div class="bar" data-val="60"><i></i></div><div class="skill-meta">60%</div></div>
+          </div>
+          <div class="divider"></div>
+          <div class="muted small">Frontend tools & frameworks: Visual Studio Code, Git, GitHub, Chrome DevTools. Concepts: DOM manipulation, debugging, REST APIs, cross-browser compatibility.</div>
+        </section>
+
+        <!-- Experience -->
+        <section class="card" aria-labelledby="expTitle" style="margin-top:12px">
+          <div class="section-title"><h3 id="expTitle">Work Experience</h3><div class="muted small">Relevant roles</div></div>
+          <div class="timeline">
+            <div class="job">
+              <h4>Product Support Engineer — MCUBE Cloud Telephony Services</h4>
+              <div class="period">Aug 2024 — Present | Bengaluru</div>
+              <ul>
+                <li>Provided technical support for cloud-based telephony SaaS solutions; assisted enterprise clients with configuration, troubleshooting and optimization.</li>
+                <li>Resolved front-end issues using HTML, CSS and JavaScript, ensuring cross-browser compatibility and UI stability for thousands of users.</li>
+                <li>Collaborated with UI/UX to implement interface improvements, authored knowledge-base articles, and conducted RCAs to reduce repeated incidents.</li>
+                <li>Participated in release testing (UAT), debugging integrations between telephony systems and client CRMs.</li>
+              </ul>
+            </div>
+
+            <div class="job">
+              <h4>Intern — PIL Gaming Solutions</h4>
+              <div class="period">6 months</div>
+              <ul>
+                <li>Assisted in game-feature development, focused on UI logic for smoother player interactions.</li>
+                <li>Debugged UI/UX issues, improved responsiveness and collaborated on design adjustments.</li>
+                <li>Maintained documentation for features and fixes to streamline future development.</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- Projects -->
+        <section class="card" aria-labelledby="projTitle" style="margin-top:12px">
+          <div class="section-title"><h3 id="projTitle">Projects</h3><div class="muted small">Click <em>More details</em> for full view</div></div>
+          <div class="projects-grid">
+            <div class="proj">
+              <div class="type">ML / Computer Vision</div>
+              <h4>Eyeball Cursor Mouse (OpenCV)</h4>
+              <p class="muted">Real-time eyeball cursor application: image preprocessing, eye detection, tracking, and cursor control.</p>
+              <div style="display:flex;gap:8px;margin-top:10px">
+                <button class="more" data-proj="eyeball">More details</button>
+                <a class="more" href="#" onclick="return false" title="Demo/Repo (add URL)">Repo</a>
+              </div>
+            </div>
+
+            <div class="proj">
+              <div class="type">SEO / Marketing</div>
+              <h4>Search Engine Optimization</h4>
+              <p class="muted">Led an SEO project — keyword research, on-page/off-page work; monitored metrics & adapted strategy for better visibility.</p>
+              <div style="display:flex;gap:8px;margin-top:10px">
+                <button class="more" data-proj="seo">More details</button>
+                <a class="more" href="#" onclick="return false">Case Study</a>
+              </div>
+            </div>
+
+            <div class="proj">
+              <div class="type">Frontend</div>
+              <h4>Frontend Clone Projects</h4>
+              <p class="muted">Cloned popular sites with HTML/CSS/JS to strengthen frontend skills and learn responsive patterns.</p>
+              <div style="display:flex;gap:8px;margin-top:10px">
+                <button class="more" data-proj="clones">More details</button>
+                <a class="more" href="#" onclick="return false">Gallery</a>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Education -->
+        <section class="card" aria-labelledby="eduTitle" style="margin-top:12px">
+          <div class="section-title"><h3 id="eduTitle">Education</h3><div class="muted small">Academic background</div></div>
+          <div style="display:flex;gap:14px;flex-direction:column">
+            <div>
+              <h4>B.Tech — Computer Science & Engineering</h4>
+              <div class="muted small">KL University, Hyderabad | 2018 — 2022 | CGPA: 7.9</div>
+            </div>
+            <div>
+              <h4>Intermediate</h4>
+              <div class="muted small">Narayana Junior College | 2016 — 2018 | CGPA: 9.3</div>
+            </div>
+            <div>
+              <h4>Secondary School</h4>
+              <div class="muted small">Sri Chaitanya Techno School | 2015 — 2016 | CGPA: 8.3</div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- RIGHT: sidebar -->
+      <aside class="right">
+        <div class="card">
+          <div class="section-title"><h3>Quick Info</h3><span class="muted small">At a glance</span></div>
+          <ul class="info-list">
+            <li><strong>Location</strong><span>Bengaluru, Karnataka</span></li>
+            <li><strong>Email</strong><span><a href="mailto:venkatsumanth9848@gmail.com">venkatsumanth9848@gmail.com</a></span></li>
+            <li><strong>Phone</strong><span>+91-6303983880</span></li>
+            <li><strong>Open to</strong><span>Front-End roles</span></li>
+          </ul>
+
+          <div style="height:14px"></div>
+
+          <div class="section-title" style="margin-top:8px"><h3>Certifications</h3><span class="muted small">Click to preview</span></div>
+          <div class="cert-list">
+            <div class="cert-item" data-cert="ccsp">
+              <div>
+                <strong>Certified Cloud Security Professional (CCSP)</strong><div class="muted small">Security</div>
+              </div>
+              <div style="display:flex;gap:8px">
+                <span class="tag">CCSP</span>
+                <button class="more" onclick="openCert('ccsp')">Open</button>
+              </div>
+            </div>
+
+            <div class="cert-item" data-cert="cism">
+              <div>
+                <strong>Certified Information Security Manager (CISM)</strong><div class="muted small">Security</div>
+              </div>
+              <div style="display:flex;gap:8px">
+                <span class="tag">CISM</span>
+                <button class="more" onclick="openCert('cism')">Open</button>
+              </div>
+            </div>
+
+            <div class="cert-item" data-cert="compTIA">
+              <div>
+                <strong>CompTIA Security+ 501</strong><div class="muted small">Security</div>
+              </div>
+              <div style="display:flex;gap:8px">
+                <span class="tag">Security+</span>
+                <button class="more" onclick="openCert('compTIA')">Open</button>
+              </div>
+            </div>
+
+            <div class="cert-item" data-cert="introCyber">
+              <div>
+                <strong>Introduction to Cybersecurity</strong><div class="muted small">Course</div>
+              </div>
+              <div style="display:flex;gap:8px">
+                <span class="tag">Course</span>
+                <button class="more" onclick="openCert('introCyber')">Open</button>
+              </div>
+            </div>
+          </div>
+
+          <div style="height:14px"></div>
+
+          <div class="section-title" style="margin-top:8px"><h3>Languages</h3><span class="muted small">Spoken & working</span></div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">
+            <span class="tag">English</span><span class="tag">Hindi</span><span class="tag">Telugu</span>
+          </div>
+
+          <div style="height:14px"></div>
+
+          <div class="section-title" style="margin-top:8px"><h3>Interests</h3><span class="muted small">Hobbies</span></div>
+          <ul class="muted small" style="margin:8px 0 0;padding-left:18px">
+            <li>Front-End Development & Web Technologies</li>
+            <li>UI/UX Trends & Design Systems</li>
+            <li>Gardening, Nature Expeditions & Trekking</li>
+            <li>Hackathons & Coding Competitions</li>
+            <li>Wildlife Photography</li>
+          </ul>
+        </div>
+      </aside>
+    </main>
+
+    <!-- Modal overlay (used for project details and certificate preview) -->
+    <div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-hidden="true">
+      <div class="panel" role="document" aria-labelledby="panelTitle">
+        <header>
+          <h3 id="panelTitle">Panel</h3>
+          <div>
+            <button class="close-btn" onclick="closePanel()" title="Close">✕</button>
+          </div>
+        </header>
+
+        <div class="content" id="panelContent">
+          <!-- dynamic injected content -->
+          <div>
+            <p class="muted">Loading…</p>
+          </div>
+          <aside class="card" style="height:max-content">
+            <div class="section-title"><h4>Meta</h4></div>
+            <div class="muted small" id="panelMeta">—</div>
+            <div style="height:12px"></div>
+            <div class="muted small" id="panelLinks"></div>
+          </aside>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* ===== Inline JS for interactivity (modal, animations, export) ===== */
+
+    // Skill bar animation on load
+    document.addEventListener('DOMContentLoaded', function(){
+      document.querySelectorAll('.bar').forEach(bar => {
+        const val = parseInt(bar.getAttribute('data-val') || '60', 10);
+        const inner = bar.querySelector('i');
+        // animate a tiny delay for staggered effect
+        setTimeout(() => inner.style.width = val + '%', 120);
+      });
+
+      // wire project "More details" buttons
+      document.querySelectorAll('.more[data-proj]').forEach(btn => {
+        btn.addEventListener('click', e => {
+          const key = btn.getAttribute('data-proj');
+          openProject(key);
+        });
+      });
+
+      // Export JSON resume
+      document.getElementById('downloadJSON').addEventListener('click', (e) => {
+        e.preventDefault();
+        const data = collectResumeJSON();
+        const blob = new Blob([JSON.stringify(data, null, 2)], {type: 'application/json'});
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url; a.download = 'venkat_resume.json'; document.body.appendChild(a); a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+      });
+    });
+
+    // Panel open/close handlers
+    const overlay = document.getElementById('overlay');
+    function openPanel(title, htmlContent, metaHtml, linksHtml){
+      document.getElementById('panelTitle').textContent = title;
+      const content = document.getElementById('panelContent');
+      content.innerHTML = '<div>' + htmlContent + '</div><aside class="card" style="height:max-content"><div class="section-title"><h4>Meta</h4></div><div class="muted small" id="panelMeta"></div><div style="height:12px"></div><div class="muted small" id="panelLinks"></div></aside>';
+      if(metaHtml) document.getElementById('panelMeta').innerHTML = metaHtml;
+      if(linksHtml) document.getElementById('panelLinks').innerHTML = linksHtml;
+      overlay.style.display = 'flex';
+      overlay.setAttribute('aria-hidden','false');
+      // lock scroll
+      document.body.style.overflow = 'hidden';
+    }
+    function closePanel(){
+      overlay.style.display = 'none';
+      overlay.setAttribute('aria-hidden','true');
+      document.body.style.overflow = '';
+    }
+    overlay.addEventListener('click', (e) => {
+      if(e.target === overlay) closePanel();
+    });
+
+    // Data for projects (populated from resume)
+    const PROJECTS = {
+      eyeball: {
+        title: 'Eyeball Cursor Mouse — OpenCV',
+        desc: `<p><strong>Duration:</strong> Dec 2021 – Mar 2022</p>
+               <p>Developed a real-time eyeball cursor mouse app using OpenCV. Responsibilities included eye image preprocessing, training a machine learning classifier for eye detection, real-time eye tracking, cursor position calculation, and interface design.</p>
+               <p>Implemented optimization for smooth performance and collaborated on testing and UI integration.</p>`,
+        meta: 'Technologies: OpenCV, Python, ML (eye detection), real-time processing',
+        links: '<a href="#" onclick="return false">Source (add URL)</a>'
+      },
+      seo: {
+        title: 'Search Engine Optimization (SEO)',
+        desc: `<p><strong>Duration:</strong> Jul 2021 – Nov 2021</p>
+               <p>Led an SEO project to enhance online visibility: keyword research, on-page and off-page optimization, and cross-functional collaboration. Analyzed metrics and iterated on strategy to improve performance.</p>`,
+        meta: 'Tasks: Keyword research, on-page & off-page, analytics & reporting',
+        links: '<a href="#" onclick="return false">Report (add URL)</a>'
+      },
+      clones: {
+        title: 'Frontend Clone Projects',
+        desc: `<p>Cloned popular websites using HTML, CSS, and JavaScript during internship to strengthen frontend skills. Focused on responsive behavior, pixel-accurate layouts, and cross-browser compatibility.</p>`,
+        meta: 'Technologies: HTML5, CSS3, JavaScript; Tools: VSCode, Chrome DevTools',
+        links: '<a href="#" onclick="return false">Gallery (add URL)</a>'
+      }
+    };
+
+    function openProject(key){
+      const p = PROJECTS[key];
+      if(!p) return;
+      openPanel(p.title, p.desc, p.meta, p.links);
+    }
+
+    // Certificate preview handler (for now uses placeholders)
+    const CERT_PLACEHOLDERS = {
+      ccsp: {title:'CCSP — Certified Cloud Security Professional', src:'', note:'Certificate file not provided — replace src with a real PDF link.'},
+      cism: {title:'CISM — Certified Information Security Manager', src:'', note:'Certificate file not provided — replace src with a real PDF link.'},
+      compTIA: {title:'CompTIA Security+ 501', src:'', note:'Certificate file not provided — replace src with a real PDF link.'},
+      introCyber: {title:'Introduction to Cybersecurity', src:'', note:'Certificate file not provided — replace src with a real PDF link.'}
+    };
+
+    function openCert(id){
+      const c = CERT_PLACEHOLDERS[id];
+      if(!c) return;
+      const html = `<div>
+        <h4 style="margin-top:0">${escapeHtml(c.title)}</h4>
+        <div class="cert-preview">
+          <!-- If you have a certificate PDF, replace the iframe src with its URL. -->
+          <div style="padding:12px;color:var(--muted)">${escapeHtml(c.note)}</div>
+          <div style="height:8px"></div>
+          <!-- Example placeholder visual -->
+          <div style="background:linear-gradient(90deg,var(--accent),var(--accent-2));padding:18px;border-radius:10px;color:#111;font-weight:800;text-align:center">
+            [Certificate preview placeholder]
+          </div>
+        </div>
+      </div>`;
+      openPanel(c.title, html, 'Issued by: Certification Body', '<a href="#" onclick="return false">Download (add link)</a>');
+    }
+
+    // Helper to escape html
+    function escapeHtml(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+
+    // Collect resume JSON (simple)
+    function collectResumeJSON(){
+      return {
+        name: 'BODAPATI VENKAT SUMANTH',
+        phone: '+91-6303983880',
+        email: 'venkatsumanth9848@gmail.com',
+        location: 'Bengaluru, Karnataka',
+        summary: 'Highly motivated Product Support Engineer at MCUBE Cloud Telephony Services with experience on web-based SaaS products. Passionate about front-end development with a strong command of HTML, CSS, and JavaScript.',
+        skills: ['HTML5','CSS3','JavaScript','Responsive Design','Git','VSCode','Python'],
+        experience: [
+          { role:'Product Support Engineer', company:'MCUBE Cloud Telephony Services', period:'Aug 2024 – Present', location:'Bengaluru', bullets:[
+            'Provided technical support for cloud-based telephony SaaS solutions.',
+            'Resolved front-end issues and collaborated with UI/UX and backend teams.',
+            'Authored knowledge base articles and participated in UAT and RCA.'
+          ]},
+          { role:'Intern', company:'PIL Gaming Solutions', period:'6 Months', bullets:[
+            'Assisted in game feature development and UI logic improvements.',
+            'Debugged UI/UX issues and documented fixes.'
+          ]}
+        ],
+        projects: Object.keys(PROJECTS).map(k => ({ key:k, title: PROJECTS[k].title, desc: PROJECTS[k].desc })),
+        education:[
+          { degree:'B.Tech — Computer Science & Engineering', school:'KL University, Hyderabad', year:'2018 — 2022', cgpa:'7.9' },
+          { degree:'Intermediate', school:'Narayana Junior College', cgpa:'9.3' },
+          { degree:'Secondary School', school:'Sri Chaitanya Techno School', cgpa:'8.3' }
+        ],
+        certifications:['CCSP','CISM','CompTIA Security+ 501','Introduction to Cybersecurity'],
+        languages:['English','Hindi','Telugu'],
+        interests:['Front-End Development','UI/UX','Gardening','Trekking','Wildlife Photography']
+      };
+    }
+
+    // small accessibility: close panel with ESC
+    document.addEventListener('keydown', (e) => {
+      if(e.key === 'Escape') closePanel();
+    });
+
+  </script>
+</body>
+</html>

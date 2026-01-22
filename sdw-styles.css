@@ -1,0 +1,105 @@
+/* sdw-styles.css
+   Cinematic anime & nature gallery
+   Palette: deep red + black with gold accents (user requested red/black earlier)
+   Uses modern layout, responsive, polished micro-interactions
+*/
+
+/* Root variables */
+:root{
+  --bg:#070405;
+  --panel: #0b0607;
+  --accent:#d61f2b;
+  --accent-2:#ff6b6b;
+  --muted:#cfc8c8;
+  --glass: rgba(255,255,255,0.03);
+  --card-radius:14px;
+  --shadow: 0 18px 60px rgba(0,0,0,0.7);
+  --gold: #cfa43e;
+  --max-width:1280px;
+  font-family: Inter, "Segoe UI", Roboto, system-ui, -apple-system, "Helvetica Neue", Arial;
+  color-scheme: dark;
+}
+
+/* page base */
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;background:radial-gradient(1000px 500px at 10% 10%, rgba(214,31,43,0.04), transparent), linear-gradient(180deg,var(--bg), #050405);color:#fff;-webkit-font-smoothing:antialiased}
+.app-root{max-width:var(--max-width);margin:24px auto;position:relative;padding:20px}
+
+/* particles background */
+.particles-bg{position:fixed;inset:0;z-index:0;pointer-events:none}
+
+/* header */
+.sdw-header{display:flex;align-items:center;justify-content:space-between;gap:12px;position:relative;z-index:4}
+.brand{display:flex;align-items:center;gap:12px}
+.badge{width:68px;height:68px;border-radius:12px;background:linear-gradient(135deg,var(--accent),var(--accent-2));display:flex;align-items:center;justify-content:center;font-weight:800;color:#fff;font-size:18px;box-shadow:var(--shadow)}
+.titles h1{margin:0;font-size:20px}
+.titles .sub{margin:6px 0 0 0;color:var(--muted);font-size:13px}
+
+/* controls */
+.controls{display:flex;gap:10px;align-items:center}
+.btn{padding:8px 12px;border-radius:10px;border:1px solid var(--glass);background:transparent;color:inherit;cursor:pointer;font-weight:700;transition:transform .18s ease, box-shadow .18s ease}
+.btn:hover{transform:translateY(-3px);box-shadow:0 12px 30px rgba(0,0,0,0.6)}
+.btn.primary{background:linear-gradient(90deg,var(--accent),var(--accent-2));color:white;border:0}
+.btn.accent{background:linear-gradient(90deg,var(--gold),#f6d87f);color:#111;border:0}
+
+/* hero */
+.hero{display:flex;gap:18px;margin-top:22px;align-items:stretch;position:relative;z-index:3}
+.hero-left{flex:1}
+.hero-title{font-size:32px;margin:0 0 8px 0}
+.lead{color:var(--muted);font-size:15px;max-width:640px}
+.cta{margin-top:14px;display:flex;gap:10px}
+.hero-right{width:420px;display:flex;align-items:center;justify-content:center}
+
+/* preview floating area */
+#heroPreview{position:relative;width:420px;height:260px;border-radius:12px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(0,0,0,0.08));border:1px solid rgba(255,255,255,0.03);overflow:hidden;display:flex;align-items:center;justify-content:center}
+
+/* cards grid */
+.section-title{margin:22px 0 12px 0;font-size:16px}
+.gallery{z-index:2;position:relative}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+.card{background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent);border-radius:12px;padding:12px;border:1px solid rgba(255,255,255,0.03);cursor:pointer;transition:transform .28s cubic-bezier(.2,.9,.2,1), box-shadow .28s ease;display:flex;flex-direction:column;gap:10px}
+.card:hover{transform:translateY(-8px);box-shadow:0 24px 60px rgba(0,0,0,0.6)}
+.thumb{height:140px;border-radius:10px;background-size:cover;background-position:center;box-shadow:inset 0 10px 40px rgba(0,0,0,0.25)}
+.card h3{margin:0}
+.card p{margin:0;color:var(--muted);font-size:13px}
+
+/* overlay (slideshow) */
+.overlay{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:linear-gradient(180deg, rgba(0,0,0,0.6), rgba(0,0,0,0.96));z-index:9999;padding:22px}
+.overlay[aria-hidden="false"]{display:flex}
+.overlay-stage{position:relative;width:100%;max-width:1920px;height:100%;max-height:1080px;border-radius:12px;overflow:hidden;box-shadow:0 30px 100px rgba(0,0,0,0.9);background:#000}
+.slide{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;transform:scale(1.04);transition:opacity 900ms cubic-bezier(.2,.9,.2,1),transform 900ms cubic-bezier(.2,.9,.2,1)}
+.slide.is-current{opacity:1;transform:scale(1);z-index:2}
+.slide::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg, rgba(0,0,0,0.06), rgba(0,0,0,0.2));pointer-events:none}
+
+/* overlay UI */
+.overlay-ui{position:absolute;inset:0;display:flex;align-items:flex-end;justify-content:space-between;padding:24px;pointer-events:none}
+.overlay-ui .overlay-left, .overlay-ui .overlay-right{pointer-events:all;display:flex;gap:10px;align-items:center}
+.round-btn{background:rgba(0,0,0,0.45);border:1px solid rgba(255,255,255,0.03);padding:12px;border-radius:999px;color:var(--muted);cursor:pointer}
+.round-btn:hover{transform:translateY(-4px)}
+.slide-meta{font-weight:700;background:rgba(0,0,0,0.45);padding:10px 12px;border-radius:10px;border:1px solid rgba(255,255,255,0.03)}
+.slide-counter{background:rgba(0,0,0,0.45);padding:8px 10px;border-radius:10px;border:1px solid rgba(255,255,255,0.03);color:var(--muted)}
+.close-overlay{position:absolute;right:18px;top:18px;padding:8px 10px;border-radius:8px;background:rgba(0,0,0,0.45);border:1px solid rgba(255,255,255,0.03);cursor:pointer;z-index:10002}
+
+/* email modal */
+.modal-backdrop{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,0.6);z-index:10010}
+.modal-backdrop[aria-hidden="false"]{display:flex}
+.modal-card{width:420px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));padding:18px;border-radius:12px;border:1px solid rgba(255,255,255,0.03)}
+.modal-card h3{margin:0}
+.modal-card .muted{color:var(--muted)}
+.modal-card input[type="email"]{width:100%;padding:10px;border-radius:10px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:inherit;margin-top:12px}
+
+/* quality picker */
+.quality-picker{position:fixed;right:20px;bottom:20px;display:flex;gap:8px;z-index:10020}
+.quality-picker.hidden{display:none}
+
+/* responsive */
+@media (max-width:960px){
+  .hero{flex-direction:column}
+  .hero-right{width:100%}
+  .cards{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:560px){
+  .cards{grid-template-columns:repeat(1,1fr)}
+  .badge{width:56px;height:56px}
+  .hero-title{font-size:22px}
+}

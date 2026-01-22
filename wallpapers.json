@@ -1,0 +1,40 @@
+{
+  "mobile": {
+    "Naruto": [
+      { "img": "Assets/Wallpapers/Mobile/Naruto/Naruto1 (1).jpeg" },
+      { "img": "Assets/Wallpapers/Mobile/Naruto/Naruto1 (2).jpeg" },
+      { "img": "Assets/Wallpapers/Mobile/Naruto/Naruto1 (3).jpeg" },
+      { "img": "Assets/Wallpapers/Mobile/Naruto/Naruto1 (4).jpeg" },
+      { "img": "Assets/Wallpapers/Mobile/Naruto/Naruto1 (5).jpeg" },
+      { "img": "Assets/Wallpapers/Mobile/Naruto/Naruto1 (6).jpeg" },
+      { "img": "Assets/Wallpapers/Mobile/Naruto/Naruto1 (7).jpeg" },
+      { "img": "Assets/Wallpapers/Mobile/Naruto/Naruto1 (8).jpeg" },
+      { "img": "Assets/Wallpapers/Mobile/Naruto/Naruto1 (9).jpeg" },
+      { "img": "Assets/Wallpapers/Mobile/Naruto/Naruto1 (10).jpeg" },
+      { "img": "Assets/Wallpapers/Mobile/Naruto/Naruto1 (11).jpeg" },
+      { "img": "Assets/Wallpapers/Mobile/Naruto/Naruto1 (12).jpeg" },
+      { "img": "Assets/Wallpapers/Mobile/Naruto/Naruto1 (13).jpeg" },
+      { "img": "Assets/Wallpapers/Mobile/Naruto/Naruto1 (1).jpeg" }
+    ],
+    "One Piece": [
+      { "img": "assets/mobile/onepiece1.jpg" }
+    ],
+    "Anime Mix": [
+      { "img": "assets/mobile/anime1.jpg" }
+    ],
+    "Gaming": [
+      { "img": "assets/mobile/gaming1.jpg" }
+    ]
+  },
+  "pc": {
+    "Naruto": [
+      { "img": "assets/pc/naruto1.jpg" }
+    ],
+    "Gaming": [
+      { "img": "assets/pc/gaming1.jpg" }
+    ],
+    "Abstract": [
+      { "img": "assets/pc/abstract1.jpg" }
+    ]
+  }
+}

@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Novel Writing & Reading</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link rel="stylesheet" href="novel.css">
+<script defer src="novel.js"></script>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<!-- ================= NAVBAR ================= -->
+<nav class="navbar">
+  <div class="nav-left">
+    <img src="Assets/adprofile.png"home-btn" onclick="goHome()" title="Home">
+    <button class="back-btn" onclick="goBack()">← Back</button>
+  </div>
+  <span>Novel Writing & Reading</span>
+</nav>
+
+<!-- ================= HERO ================= -->
+<header class="hero">
+  <h1>Novel Writing & Reading</h1>
+  <p>Stories I create • Books I read • Knowledge I grow</p>
+</header>
+
+<!-- ================= WATTPAD SECTION ================= -->
+<section class="section reveal">
+  <h2>✍️ My Wattpad Profile</h2>
+
+  <div class="author-card">
+    <img src="Assets/wattpadprofile.png">
+    <div>
+      <h3>Author :  <span>Anonymous Ink</span></h3>
+      <p>Total Books Written : <b>4</b></p>
+      <p>Genres : Romance • Drama • Mystery</p>
+      <p class="muted">
+        I write emotionally driven stories focused on realism,
+        deep characters, and impactful storytelling.
+      </p>
+    </div>
+  </div>
+
+  <h3 class="sub">📚 Novels I Wrote</h3>
+
+  <div class="book-grid">
+    <div class="book-card" onclick="openModal(
+      '❄️ She Spoke in Snow, He Spoke in Rain 🌧️',
+      'A romantic emotional journey.',
+      'https://www.wattpad.com/1591226400-%E2%9D%84%EF%B8%8F-she-spoke-in-snow-he-spoke-in-rain-%F0%9F%8C%A7%EF%B8%8F-about-the',
+      'Asets/she spoke.jpg'
+    )">
+      <img src="Assets/she spoke.jpg">
+      <span> ❄️ She Spoke in Snow, He Spoke in Rain 🌧️</span>
+    </div>
+
+    <div class="book-card" onclick="openModal(
+      ' Love Beneath Bengaluru Skies',
+      'A dramatic story about life.',
+      'https://www.wattpad.com/1591224030-%F0%9F%8C%8C-love-beneath-bengaluru-skies-%F0%9F%8C%A7%EF%B8%8F%F0%9F%92%99-about-the',
+      'Asets/bengaluru sky.jpg'
+    )">
+      <img src="Assets/bengaluru sky.jpg">
+      <span> Love Beneath Bengaluru Skies</span>
+    </div>
+
+    <div class="book-card" onclick="openModal(
+      ' The Indian Firebook: Spicy Stories for Hungry Hearts ',
+      'Mystery & psychological depth.',
+      'https://www.wattpad.com/1591088881-%F0%9F%94%A5-the-indian-firebook-spicy-stories-for-hungry',
+      'Asses/Spicy stories.jpg'
+    )">
+      <img src="Assets/Spicy stories.jpg">
+      <span> The Indian Firebook: Spicy Stories for Hungry Hearts </span>
+    </div>
+  </div>
+</section>
+
+<!-- ================= READING SECTION ================= -->
+<section class="section reveal">
+  <h2>📖 Books Everyone Should Read</h2>
+
+  <div class="reading-grid">
+    <div class="read-card">
+      <img src="assets/read1.jpg">
+      <h4>Book Name 1</h4>
+      <p>Must-read for emotional intelligence and growth.</p>
+    </div>
+
+    <div class="read-card">
+      <img src="assets/read2.jpg">
+      <h4>Book Name 2</h4>
+      <p>Perfect for mystery lovers.</p>
+    </div>
+
+    <div class="read-card">
+      <img src="assets/read3.jpg">
+      <h4>Book Name 3</h4>
+      <p>Beautiful storytelling and lessons.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= LEARNING SECTION ================= -->
+<section class="section reveal">
+  <h2>📘 Writing & Learning Books</h2>
+
+  <div class="learning-grid">
+    <div class="learn-card">
+      <img src="assets/learn1.jpg">
+      <span>Writing Book 1</span>
+    </div>
+
+    <div class="learn-card">
+      <img src="assets/learn2.jpg">
+      <span>Writing Book 2</span>
+    </div>
+
+    <div class="learn-card">
+      <img src="assets/learn3.jpg">
+      <span>Writing Book 3</span>
+    </div>
+  </div>
+</section>
+
+<!-- ================= MODAL ================= -->
+<div id="modal" class="modal">
+  <div class="modal-content">
+    <span class="close" onclick="closeModal()">×</span>
+    <img id="modal-img">
+    <h3 id="modal-title"></h3>
+    <p id="modal-desc"></p>
+    <a id="modal-link" target="_blank">Read on Wattpad</a>
+  </div>
+</div>
+
+<footer>
+  © 2025 • Built with passion & stories ❤️
+</footer>
+
+</body>
+</html>
